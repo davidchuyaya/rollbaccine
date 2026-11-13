@@ -37,5 +37,5 @@ Run each of the commands [here](https://github.com/davidchuyaya/rollbaccine#eval
 - You can monitor the resources by going to [Resource Groups](https://portal.azure.com/#servicemenu/Microsoft_Azure_Resources/ResourceManager/resourcegroups). Each experiment should spawn its own group.
 
 > [!NOTE]
-> If you see an error in the script, or if a benchmark runs for significantly more than 1 hour, reach out to me ASAP!
+> If you see an error in the script, or if a benchmark runs for significantly more than 1 hour (except the `fio` benchmarks, which can take up to 3 hours), reach out to me ASAP!
 
