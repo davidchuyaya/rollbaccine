@@ -3220,7 +3220,7 @@ int connect_to_server(void *args) {
 
     printk(KERN_INFO "Attempting to connect for the first time");
     while (error != 0 && !device->shutting_down) {
-        error = kernel_connect(thread_params->sock, (struct sockaddr *)&thread_params->addr, sizeof(thread_params->addr), 0);
+        error = kernel_connect(thread_params->sock, (struct sockaddr_unsized *)&thread_params->addr, sizeof(thread_params->addr), 0);
         if (error != 0) {
             printk(KERN_ERR "Error connecting to server");
             goto cleanup;
@@ -3433,7 +3433,7 @@ int start_server(struct rollbaccine_device *device, ushort port) {
     addr.sin_addr.s_addr = htonl(INADDR_ANY);
     addr.sin_port = htons(port);
 
-    error = kernel_bind(device->server_socket, (struct sockaddr *)&addr, sizeof(addr));
+    error = kernel_bind(device->server_socket, (struct sockaddr_unsized *)&addr, sizeof(addr));
     if (error < 0) {
         printk(KERN_ERR "Error binding socket");
         return error;
