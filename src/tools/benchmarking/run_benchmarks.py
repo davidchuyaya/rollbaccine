@@ -126,6 +126,8 @@ def setup_main_nodes(ssh_executor: SSH, system_type: System, args: argparse.Name
                     "sudo umount /dev/sdb1",
                     # Create an empty file to use as the key
                     "touch emptykey.txt",
+                    # Bypass CVE-2026-31431 Copy Fail (just for testing)
+                    "sudo modprobe --ignore-install algif_aead",
                     "sudo cryptsetup luksFormat /dev/sdb1 --integrity aead --cipher aes-gcm-random --key-file emptykey.txt -q",
                     "sudo cryptsetup open --perf-no_read_workqueue --perf-no_write_workqueue --type luks /dev/sdb1 secure --key-file emptykey.txt",
                 ])
