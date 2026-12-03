@@ -39,6 +39,8 @@ VM_SIZE_TEMP_DISK=Standard_DC16ads_v5
 # VM_SIZE_TEMP_DISK=Standard_D16ads_v5
 # Get the highest-performing managed disk possible (P80), according to this: https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types#premium-ssd-v2
 MANAGED_DISK_SIZE=20000
+# Pin image to boot from the 7.0.0-1017-azure kernel (compiled on 2026-11-25)
+IMAGE_VERSION=24.04.202611250
 USERNAME=$(whoami)
 STORAGE_FILE=$NAME-storage.json
 VM1_FILE=$NAME-vm1.json
@@ -111,7 +113,7 @@ launch_vm () {
     --location $LOCATION \
     --zone $ZONE \
     --size $2 \
-    --image Canonical:ubuntu-24_04-lts:cvm:latest \
+    --image Canonical:ubuntu-24_04-lts:cvm:$IMAGE_VERSION \
     --security-type ConfidentialVM \
     --os-disk-security-encryption-type VMGuestStateOnly \
     --enable-secure-boot false \

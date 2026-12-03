@@ -24,6 +24,8 @@ while getopts 'i:r:p:z:' flag; do
 done
 
 NETWORK_NAME=rollbaccine-network
+# Pin image to boot from the kernel compiled on 2026-11-25
+IMAGE=ubuntu-2404-noble-amd64-v20261125
 
 gcloud compute networks create $NETWORK_NAME \
     --subnet-mode=auto
@@ -50,7 +52,7 @@ gcloud compute instances create rollbaccine-backup \
     --zone=$ZONE \
     --network=$NETWORK_NAME \
     --image-project=ubuntu-os-cloud \
-    --image-family=ubuntu-2404-lts-amd64 \
+    --image=$IMAGE \
     --project=$PROJECT_ID \
     --local-ssd=interface=NVME \
     --no-shielded-secure-boot > gcp.txt
